@@ -1,0 +1,31 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="about-area2 about-p pt-60 pb-60 p-relative fix"  >
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-12 order-1 order-md-2" >
+                    <p class="head1">{{title}}</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1"> {{instance.content|safe}} </p>
+                    <!-- <p class="head1 mt-5">Research Members</p>
+                    <div class="yellow-line-2"></div> -->
+                    <div class="row mt-5">
+                        {% for i in instance.get_images %}
+                        <div class="col-12 col-sm-6 col-md-4 text-center">
+                            <div class="cust-box2 card-image" data-fancybox="gallery">
+                                <img  src="{% if i.image %} {{i.image.url}} {% else %} {% static 'web/images/union_member.png' %} {% endif %}" alt="{{i.name}}" >
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

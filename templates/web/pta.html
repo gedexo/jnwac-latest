@@ -1,0 +1,52 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section id="pricing" class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2" >
+                    <p class="head1">{{instance.name}}</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1"> {{instance.content|safe}} </p>
+                    <p class="head1 mt-5">PTA Members</p>
+                    <div class="yellow-line-2"></div>
+                    <div class="row mt-5">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Designation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in instance.get_members %}
+                                <tr>
+                                    <th scope="row">{{forloop.counter}}</th>
+                                    <td>{{i.name}}</td>
+                                    <td>{{i.designation}}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    <!-- {% for i in instance.get_members %}
+                    <div class="col-12 col-sm-6 col-md-6 text-center">
+                        <div class="cust-box">
+                            <img src="{% if i.image %} {{i.image.url}} {% else %} {% static 'web/images/union_member.png' %} {% endif %}" alt="{{i.name}}" class="t-img">
+                            <p class="t-name">{{i.name}}</p>
+                            <p class="t-title">{{i.designation}}</p>
+                        </div>
+                    </div>
+                    {% endfor %} -->
+                    
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}

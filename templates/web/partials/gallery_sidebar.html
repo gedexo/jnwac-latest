@@ -1,0 +1,20 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        
+        <div class="sidebar-item {% if is_facility %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:gallery_facilities' %}"><p class="sidebar-text">Facilities</p></a>
+        </div>
+        <div class="sidebar-item {% if is_achievement %}sidebar-item-active{% endif %}">
+<a href="{% url 'web:gallery_achievement' %}"><p class="sidebar-text">Achievements</p></a>
+        </div>  
+        <div class="sidebar-item {% if is_campus %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:gallery_campus' %}"><p class="sidebar-text">Campus</p></a>
+        </div>
+        <div class="sidebar-item {% if is_mou %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:gallery_mou' %}"><p class="sidebar-text">MOU</p></a>
+        </div>  
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

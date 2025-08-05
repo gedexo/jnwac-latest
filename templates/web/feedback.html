@@ -1,0 +1,67 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+{% include "web/partials/breadcrumb.html" %}
+<div class="innercont">
+    <div class="container-fluid cmpad">
+        <div class="row">
+
+            <div class="incontent" data-aos="fade-up">
+
+                <div class="row">
+                    <div class="tabshoriz" data-aos="fade-in">
+                        <ul class="nav nav-tabs mytabnav" id="myTab" role="tablist">
+                        
+                            {% for year in academic_year %}
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {% if forloop.first %}active{% endif %}" id="_{{ year.slug }}-tab" data-bs-toggle="tab"
+                                       href="#_{{ year.slug }}-tab-pane" role="tab"
+                                       aria-controls="_{{ year.slug }}-tab-pane" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+                                        {{ year.name }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="tab-content mytabcontent" id="myTabContent">
+                            {% for year in academic_year %}
+                                <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" id="_{{ year.slug }}-tab-pane" role="tabpanel"
+                                     aria-labelledby="_{{ year.slug }}-tab" tabindex="0">
+                                     <div style="height: 5vh;"></div>
+                                    <h2 class="mainhead text-center" >{{ year.name }}</h2>
+                                    
+                                    <div class="col-12   col-md-12 order-1 order-md-2" >
+                                        <section class="service-details-two service-details-four pt-5 p-relative fix">
+                                            <div class="container"> 
+                                                {% for feedback in feedbacks %}
+                                                {% if feedback.academic_year.slug == year.slug %}                
+                                                <div class="service-box mb-30 wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">                        
+                                                    <div class="row justify-content-center align-items-center">
+                                                        <div class="col-lg-1  col-2 "><div class="td-numner">0{{forloop.counter}}</div></div>  
+                                                        <div class="col-lg-8  col-10">
+                                                            <h3 class="text-center">{{ feedback.feedback_title }}</h3>
+                                                        </div>
+                                                        <div class="col-lg-3 col-md-12 td text-center btn btn-success" style="width: 180px;"><a href="{{ feedback.file.url }}" class="read" style="color: #FCFAF8;">Open <i class="fa-regular fa-download"></i></a></div>
+                                                    </div> 
+                                                </div>
+                                                {% endif %} 
+                                                {% endfor %}
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div style="height: 10vh;"></div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div><!-- tabshoriz -->
+                </div><!-- row -->
+
+            </div><!-- incontent -->
+
+        </div><!-- row -->
+    </div><!-- cfluid -->
+
+</div><!-- innercont -->
+
+{% endblock %}

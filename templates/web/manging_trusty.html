@@ -1,0 +1,50 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+       <main>
+            
+        {% include "web/partials/breadcrumb.html" %}
+           <!-- about-area -->
+            <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+                <div class="container">
+                    <div class="row">
+                        {% include "web/partials/about_sidebar.html"%}
+                        <div class="col-12 col-md-9 order-1 order-md-2"  >
+                            <section class="event-area-content py-50 pt-0">
+                                <div class="container">
+                                    <h4>{{title}}</h4> 
+                                    <div class="yellow-line-2"></div>
+                                    <div class="row">
+
+                                    
+                                    <div class="col-md-4">
+                                        <div class="pic mt-2" style="border-radius: 10px;border-right: 5px solid green;border-bottom: 5px solid green;">
+                                            <img src="{% static 'web/img/extra/Noor Muhammad.png' %}"  alt="img" style="border-radius: 5px;">
+                                            
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="content col-md-8">
+                                        <p style="text-align: justify;margin-top: 5px;">I am honored and privileged to be the Managing Trustee of Jamia Nadwiyya Edavanna of Islamic and Modern Scientific Studies which is uniquely positioned among all educational institutions in Kerala in having the responsibility for developing in all its students the crucial knowledge and skills to be successful professionals or Islamic preachers. This will go a considerable way in preparing them to assume their expected role of building their communities and societies.
+                                        </p>
+                                    </div>
+                                    <div.row class="col-md-12">
+                                        <p style="text-align: justify;">Through its programs and the many courses available, JNE offers students the opportunities to expand their horizons and visions, reinforce their ethical and moral values, develop their communication skills and enhance their personal character and positive behavior to be competitive in the marketplace and to realize their role as leaders in their communities.</p>
+
+                                        <p style="text-align: justify;">JNE is determined to be a major influence on graduates by keeping close contact with students and academic departments, and by continuously assessing and developing its programs and courses to accommodate the changing needs and conditions towards accomplishing its set objectives and goals.</p>
+                                        <p style="text-align: justify;">With warm wishes and God's blessings.</p>
+                                    <hr style="padding: 0;margin: 0;height: 2px;">  
+                                    <h4 class="pt-2 m-0">Dr.Noor Muhammad Noorsha</h4>
+                                    <p>Managing Trustee, Board Of Trustees</p>
+                                    </div>
+                                </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- main-area-end -->
+        {% endblock %}

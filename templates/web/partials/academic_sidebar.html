@@ -1,0 +1,29 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        <div class="sidebar-item {% if is_programmes %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:courses' %}"><p class="sidebar-text">Programmes</p></a>
+        </div>  
+        <div class="sidebar-item {% if is_plos %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:plos_file' %}"><p class="sidebar-text">Programme PLOs</p></a>
+        </div> 
+        <div class="sidebar-item {% if is_is_clos %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:policydocument_file' %}"><p class="sidebar-text">Policy Document</p></a>
+        </div> 
+        <div class="sidebar-item {% if is_facilities %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:facilities' %}"><p class="sidebar-text">Facilities</p></a>
+        </div>
+        <div class="sidebar-item {% if is_internal_examination %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:internal_examination' %}"><p class="sidebar-text">Internal Examination Cell</p></a>
+        </div>
+        <div class="sidebar-item {% if is_addoncourse %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:addoncourse' %}"><p class="sidebar-text">Add-On Certificate Courses</p></a>
+        </div>
+        <div class="sidebar-item {% if is_annualreport %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:acadamicannualreport' %}"><p class="sidebar-text">Annual Reports</p></a>
+        </div>
+        
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+       <main>
+            
+        {% include "web/partials/breadcrumb.html" %}
+           <!-- about-area -->
+            <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+                <div class="container">
+                    <div class="row">
+                        {% include "web/partials/about_sidebar.html"%}
+                        <div class="col-12 col-md-9 order-1 order-md-2"  >
+                            <section class="event-area-content py-50 pt-0">
+                                <div class="container">
+                                    <h4>{{title}}</h4> 
+                                    <div class="yellow-line-2"></div>
+                                    <div class="row">
+
+                                    
+                                    <div class="col-md-4">
+                                        <div class="pic mt-2" style="border-radius: 10px;border-right: 5px solid green;border-bottom: 5px solid green;">
+                                            <img src="{% static 'web/img/extra/Adil Atheef.png' %}"  alt="img" style="border-radius: 5px;">
+                                            
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="content col-md-8 mt-4">
+                                        <p class="text1">Education is the most powerful weapon which we can use to change our society. Education is the manifestation of love and our most cherished ambitions. Education drives away ignorance and superstitions and leads us to righteous thought and action. It empowers us and enlarges the horizon of our minds. It energizes our society and enables every citizen to earn his living with respect and praise.</p>
+                                    </div>
+                                    <div.row class="col-md-12 mt-1">
+                                        <p style="text-align: justify;"> In order to accomplish our vision and mission, we are prepared to take as much effort as possible for the betterment of the academic scenario in our institution. We believe that education is an effective medium of social transformation. We get encouragement, looking at bright and successful careers of our thousands of students, which subsequently benefit society. We feel proud that we are part of such an excellent institute, which is shaping our society.</p>
+
+                                        <p style="text-align: justify;">We believe that the future of our country, its people and humanity at large will depend on well-educated people and strong leaders. Our programs are designed to educate these leaders. JNE values the importance of liberal arts and science education and prepares its graduates for leadership roles of the 21st century. </p>
+                                        <p  style="text-align: justify;">JNE students and alumni will be ready to take on the challenges of today's rapidly changing world.</p>
+                                        <P style="text-align: justify;">JNE believes in the value of internationalization and the power of globalization. English is the medium of instruction except in JNE Arabic colleges and our students can express themselves both in Arabic and English effectively. They are encouraged to take advantage of our vibrant exchange programs with the world's reputable universities. We have no doubt that the graduates of JNE will become professionally successful leaders as businessmen/women, public officers, educators, entrepreneurs, politicians, civil society volunteers and change agents.</P>
+                                        <P style="text-align: justify;">We invite students, academics, and educators who believe that they can excel and be productive in such an environment to find out more about our university and to join our community.</P>
+                                        <P style="text-align: justify;">With best wishes for our future endeavors,</P>
+                                        <hr style="padding: 0;margin: 0;height: 2px;">  
+                                    <h4 class="pt-2 m-0">Adil Atheef Swalahi</h4>
+                                    <p>Director, Board of Trustees </p>
+                                    </div>
+                                </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- main-area-end -->
+        {% endblock %}

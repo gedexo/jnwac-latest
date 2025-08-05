@@ -1,0 +1,42 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/faculty_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2" >
+                <div class="row">
+                    {% for i in teachers %}
+                    <div class="col-12 col-sm-6 col-md-4 text-center">
+                        <div class="cust-box">
+                            <img src="{% if i.image %} {{i.image.url}} {% else %} {% static 'web/images/union_member.png' %} {% endif %}" alt="{{i.name}}" class="t-img">
+                            <p class="t-name text-start">{{i.name}}</p>
+                            <p class="t-title text-start">{{i.designation}}</p>
+                            <p class="t-title text-start">Qualifications: {{i.qualification|default:""}}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+
+<style>
+    .t-title{
+        margin: 1px 0 0px !important;
+        padding: 0px 0px 0px 15px;
+    }
+    .t-name{
+        padding: 0px 0px 0px 15px;
+    }
+    .cust-box {
+        height: 93% !important;
+    }
+</style>
+{% endblock %}

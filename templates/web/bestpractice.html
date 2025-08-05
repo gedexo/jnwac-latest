@@ -1,0 +1,34 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2" >
+                    
+                <div class="row">
+                    {% for i in instances %}
+                    <div class="col-12 col-sm-6 col-md-4 text-center">
+                        <div class="cust-box" style="height: 96%;">
+                            <a href="{{i.get_absolute_url}}">
+                            <img src="{% if i.image %} {{i.image.url}} {% else %} {% static 'web/images/union_member.png' %} {% endif %}" alt="{{i.name}}" class="t-img">
+                           </a>
+                            
+                            <div class="container">
+                                <p>{{i.description|truncatechars:80|safe}}</p><br>
+                                <a href="{{i.get_absolute_url}}" class="morebtn" style="color:white;">Read More <i class="fa fa-circle-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}

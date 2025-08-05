@@ -1,0 +1,107 @@
+{% load static %}
+
+<footer class="footer-bg footer-p pt-90" style="background-color: #2E2E2E;">
+    <div class="footer-top pb-30">
+        <div class="container">
+            <div class="row justify-content-between">
+                
+                <div class="col-xl-4 col-lg-4 col-sm-6">
+                    <div class="footer-widget mb-30">
+                        
+                        <div class="f-contact">
+                             <p>Jamia Nadwiyya Women's Arabic College offers diverse courses designed to provide students with a deep understanding of their chosen field.</p>
+                            </div>
+                         <div class="f-contact">
+                            <ul>
+                                <li>
+                                    <i class="icon fa-solid fa-paper-plane"></i>
+                                    <span>Salah Nagar, Edavanna</span>
+                                </li>
+                                <li>
+                                    <i class="icon fa-solid fa-phone"></i>
+                                    <span><a href="tel:919605267168">+91 96052 67168</a></span>
+                                </li>
+                               <li><i class="icon fa-solid fa-envelope"></i>
+                                    <span>
+                                        <a href="mailto:jnwarabiccollege@gmail.com">jnwarabiccollege@gmail.com</a>                                      
+                                   </span>
+                                </li>
+                            </ul>
+                            
+                            </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-2 col-sm-6">
+                    <div class="footer-widget mb-30">
+                        <div class="f-widget-title">
+                            <h2>Our Links</h2>
+                        </div>
+                        <div class="footer-link">
+                            <ul>                                        
+                                <li><a href="/">Home</a></li>
+                                <li><a href="{% url 'web:about' %}"> About</a></li>
+                                <li><a href="{% url 'web:courses' %}">Courses</a></li>
+                                <li><a href="{% url 'web:research' %}"> Research</a></li>
+                                <li><a href="{% url 'web:facilities' %}">Facilities </a></li>
+                                <li><a href="{% url 'web:mou' %}">MoU </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-2 col-sm-6">
+                    <div class="footer-widget mb-30">
+                        <div class="f-widget-title">
+                            <h2>Publications</h2>
+                        </div>
+                        <div class="footer-link">
+                            <ul>                                        
+                                <li><a href="{% url 'web:publication' %}?category=mishkaath-printed-magazine">Mishkaath</a></li>
+                                <li><a href="{% url 'web:publication' %}?category=arabic-magazines"> Arabic Magazines</a></li>
+                                <li><a href="{% url 'web:publication' %}?category=teacher-publications">Teachers'</a></li>
+                                <li><a href="{% url 'web:publication' %}?category=student-publications"> Students'</a></li>
+                                <li><a href="{% url 'web:publication' %}?category=manuscripts">Manuscripts </a></li>
+                                <li><a href="{% url 'web:publication' %}?category=other"> Other </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-sm-6">
+                    <div class="footer-widget mb-30">
+                        <div class="f-widget-title">
+                            <h2>Other Links</h2>
+                        </div>
+                        <div class="recent-blog-footer">
+                            <ul>
+                                <li><a href="https://www.uoc.ac.in/" target="_blank">University of Calicut </a></li>
+                                    <li><a href="https://www.ugc.ac.in/" target="_blank">University Grants Commission (UGC) </a></li>
+                                    <li><a href="http://naac.gov.in/index.php/en/" target="_blank">NAAC  </a></li>
+                                    <li><a href="http://www.e-grantz.kerala.gov.in/" target="_blank">E-Grants - Kerala  </a></li>
+                            
+                            </ul>
+                           
+                             
+                        </div>
+                    </div>
+                </div>  
+              
+            </div>
+        </div>
+    </div>
+     <div class="copyright-wrap">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                      Copyright © JAMIA {% now 'Y' %} . All rights reserved.   
+                    </div>
+                   <div class="col-lg-6 text-right text-xl-right">
+                       <ul>
+                            <li><a href="{% url 'web:education_policy' %}">Privacy Policy</a></li>    
+                            <li><a href="#">Terms Of Service</a></li>
+                        </ul>
+                    </div>
+                    </div>
+                </div>
+            <div>
+        </div>
+    </div>
+</footer>

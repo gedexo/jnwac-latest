@@ -1,0 +1,29 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        <div class="sidebar-item {% if category == 'mishkaath-printed-magazine' %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:publication' %}?category=mishkaath-printed-magazine"><p class="sidebar-text">Mishkaath Printed magazine</p></a>
+        </div>  
+        <div class="sidebar-item {% if category == 'arabic-magazines' %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:publication' %}?category=arabic-magazines"><p class="sidebar-text">Arabic Magazines</p></a>
+        </div>
+
+        <div class="sidebar-item {% if category ==  'teacher-publications' %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:publication' %}?category=teacher-publications"><p class="sidebar-text">Teachers' Publications</p></a>
+        </div>
+        <div class="sidebar-item {% if category == 'student-publications' %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:publication' %}?category=student-publications"><p class="sidebar-text">Students' Publications</p></a>
+        </div>                    
+        <div class="sidebar-item {% if category == 'research-publications' %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:publication' %}?category=research-publications"><p class="sidebar-text">Research & Publications</p></a>
+        </div>
+        <div class="sidebar-item {% if category == 'other' %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:publication' %}?category=other"><p class="sidebar-text">Other</p></a>
+        </div>
+        <div class="sidebar-item {% if category == 'manuscripts' %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:publication' %}?category=manuscripts"><p class="sidebar-text">Manuscripts</p></a>
+        </div>
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

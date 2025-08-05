@@ -1,0 +1,37 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        <div class="sidebar-item {% if is_iqac_composition %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:iqac_composition' %}"><p class="sidebar-text">Composition</p></a>
+        </div>  
+        <div class="sidebar-item {% if is_iqac_objective %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:iqac_objective' %}"><p class="sidebar-text">Objective</p></a>
+        </div>
+
+        <div class="sidebar-item {% if is_iqac_vision %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:iqac_vision' %}"><p class="sidebar-text">Vision & Mission</p></a>
+        </div>
+        <div class="sidebar-item {% if is_iqac_functions %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:iqac_functions' %}"><p class="sidebar-text">Functions</p></a>
+        </div>
+
+        <div class="sidebar-item {% if is_iqac_anual_report %}sidebar-item-active{% endif %}" >
+<a href="{% url 'web:iqac_anual_report' %}"><p class="sidebar-text">Annual Report</p></a>
+        </div>
+        <div class="sidebar-item {% if is_iqac_minutes %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:iqac_minutes' %}"><p class="sidebar-text">Minutes</p></a>
+        </div>
+        <div class="sidebar-item {% if is_iqac_feedback_forms %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:iqac_feedback_forms' %}"><p class="sidebar-text">Feedback Forms</p></a>
+        </div>
+        <div class="sidebar-item {% if is_iqac_ssr %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:iqac_ssr' %}"><p class="sidebar-text">SSR Documents</p></a>
+        </div>
+        
+        <div class="sidebar-item {% if is_feedback %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:feedback' %}"><p class="sidebar-text">Feedbacks</p></a>
+        </div>
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

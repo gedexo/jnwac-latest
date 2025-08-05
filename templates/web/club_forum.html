@@ -1,0 +1,76 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section id="pricing" class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+       <div class="container"> 
+        <div class="row">
+            {% include "web/partials/student_zone_sidebar.html"%}
+            <div class="col-12   col-md-9 order-1 order-md-2"  >
+                <div class="row justify-content-center align-items-end mb-50">
+                    <div class="col-xl-5 col-lg-10 col-md-12">                            
+                        <ul class="nav nav-tabs">
+                            <li style="width:50%">
+                                <span class="active" id="home-tab" data-bs-toggle="tab" data-bs-target="#club" role="tab">Club</span>
+                            </li>
+                            <li style="width:50%">
+                                <span id="profile-tab" data-bs-toggle="tab" data-bs-target="#Forum" role="tab">Forum</span>
+                                </li>                              
+                        </ul>
+                    </div>
+                </div>
+                <div class="row justify-content-center align-items-center " >
+
+                        <div class="col-lg-8 col-md-10 faq-wrap">
+                            <div class="tab-content" id="myTabContent">
+                                <div class="tab-pane fade show active" id="club" role="tabpanel">
+                                    <div class="accordion" id="accordionExample">
+                                        {% for i in clubs %}
+                                        <div class="card">
+                                            <div class="card-header" id="headingThree">
+                                                <h2 class="mb-0">
+                                                    <button class="faq-btn {% if not forloop.counter == 1 %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseclub{{forloop.counter}}">
+                                                    {{i.name}}
+                                                    </button>
+                                                </h2>
+                                            </div>
+                                            <div id="collapseclub{{forloop.counter}}" class="collapse {% if forloop.counter == 1 %}show{% endif %}" data-bs-parent="#accordionExample">
+                                                <div class="card-body">
+                                                    {{i.description}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                
+                                </div>
+                                <div class="tab-pane fade" id="Forum" role="tabpanel">
+                                    <div class="accordion" id="accordionExample2">
+                                        {% for i in forums %}
+                                        <div class="card">
+                                            <div class="card-header" id="headingThree">
+                                                <h2 class="mb-0">
+                                                    <button class="faq-btn {% if not forloop.counter == 1 %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseforum{{forloop.counter}}">
+                                                    {{i.name}}
+                                                    </button>
+                                                </h2>
+                                            </div>
+                                            <div id="collapseforum{{forloop.counter}}" class="collapse {% if forloop.counter == 1 %}show{% endif %}" data-bs-parent="#accordionExample2">
+                                                <div class="card-body">
+                                                    {{i.description}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>                  
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div></div>
+    </section>
+</main>
+{% endblock %}

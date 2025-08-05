@@ -1,0 +1,28 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section  class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                <p class="text1 mt-3">{{ naac_name.name }}</p>
+                <div class="col-12 iqac services-box  col-md-9 order-1 order-md-2" >
+                  
+                            <div class="row mt-3">
+                                {% for naac_name in naac_names %}
+                            <div class="col-md-6 col-12 mb-2 f-15">
+                                <a href="{{ naac_name.get_absolute_url }}" class="read  btn btn-success" style="color: #FCFAF8;">{{ naac_name.name }}<i class="fa-regular fa-eye"></i></a>
+                            </div>
+                            {% endfor %}
+              
+                            </div>
+                 
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}
+

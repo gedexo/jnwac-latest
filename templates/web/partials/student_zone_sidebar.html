@@ -1,0 +1,41 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        <div class="sidebar-item {% if is_club_forum %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:club_forum' %}"><p class="sidebar-text">Clubs and Forums</p></a>
+        </div>
+        <div class="sidebar-item {% if is_student_union %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:student_union' %}"><p class="sidebar-text">Student Union</p></a>
+        </div>
+       <div class="sidebar-item {% if is_pta %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:pta' %}"><p class="sidebar-text">PTA</p></a>
+        </div>
+        <div class="sidebar-item {% if is_scholarship %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:scholarships' %}"><p class="sidebar-text">Scholarship</p></a>
+        </div>
+        <div class="sidebar-item {% if is_achievements %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:achievements' %}"><p class="sidebar-text">Achievements</p></a>
+        </div>
+        <div class="sidebar-item {% if is_support_counseling %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:support_counseling' %}"><p class="sidebar-text">Student Support & Counseling</p></a>
+        </div>
+        <div class="sidebar-item {% if is_extensionactivity %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:extensionactivity' %}"><p class="sidebar-text">Extension Activities</p></a>
+        </div>
+        <div class="sidebar-item {% if is_bestpractice %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:bestpractice' %}"><p class="sidebar-text">Best Practices</p></a>
+        </div>
+        <div class="sidebar-item {% if is_cell_committee %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:cell-commitee' %}"><p class="sidebar-text">Cells and Committees</p></a>
+        </div>
+        <div class="sidebar-item {% if is_form_to_download %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:forms_to_download' %}"><p class="sidebar-text">Forms to Download</p></a>
+        </div>
+        <div class="sidebar-item {% if is_grievance_redressal_form %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:grievance_redressal_form' %}"><p class="sidebar-text">Grievance Redressal Form</p></a>
+        </div>
+
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container">
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2">
+                    <h2 class="mainhead mt-5">{{cell_committee.title}}</h2>
+                    <p>{{cell_committee.description}}</p>
+                    <section class="service-details-two service-details-four pt-5 p-relative fix" style="">
+                        <div class="container">
+                            {% for subheading in cell_committee_subheadings %}
+                            <div class="service-box mb-30 wow fadeInUp animated" data-animation="fadeInUp"
+                                data-delay=".4s">
+                                <div class="row justify-content-center align-items-center">
+                                    <div class="col-lg-1  col-2 ">
+                                        <div class="td-numner">0{{forloop.counter}}</div>
+                                    </div>
+                                    <div class="col-lg-8  col-10">
+                                        <h3>{{ subheading.title }}</h3>
+                                    </div>
+                                    {% if subheading.pdf and subheading.pdf.url %}
+                                    <div class="col-lg-3 col-md-12 td text-center btn btn-success"><a
+                                            href="{{ subheading.pdf.url }}" class="read"
+                                            style="color: #FCFAF8;">Download PDF<i
+                                                class="fa-regular fa-download"></i></a></div>
+                                    {% else %}
+                                    <span class="btn mybtn-primary disabled">No PDF Available</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% if cell_committee.grievance_form %}
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <a href="{{cell_committee.grievance_form}}"  target="_blank"><button  class="btn mybtn-primary text-center mx-auto d-flex grievance-btn" style="height: 60px; padding: 20px 10px; width:250px; font-size: 15px; background-color: rgb(17, 104, 65);">Grievance Redressal Form <i class="fa-solid fa-link ms-2"></i></button></a>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

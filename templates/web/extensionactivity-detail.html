@@ -1,0 +1,36 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="inner-blog b-details-p pt-60 pb-60">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-8">
+                    <div class="blog-details-wrap">
+                        <div class="details__content pb-30">
+                            <h2>{{activity.title}}</h2> 
+                            
+                            <div class="row">
+                                <div class="col-lg-6 col-12">
+                                    <div class="cust-box2 card-image" data-fancybox="gallery">
+                                        <img  src="{% if activity.image %} {{activity.image.url}} {% else %}  {% endif %}" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-12">
+                                    <p>{{activity.description|safe}}</p>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+

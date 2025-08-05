@@ -1,0 +1,48 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+       <main>
+            
+        {% include "web/partials/breadcrumb.html" %}
+           <!-- about-area -->
+            <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+                <div class="container">
+                    <div class="row">
+                        {% include "web/partials/about_sidebar.html"%}
+                        <div class="col-12 col-md-9 order-1 order-md-2"  >
+                            <section class="event-area-content py-50 pt-0">
+                                <div class="container">
+                                    <h4>Principal's Message</h4> 
+                                    <div class="yellow-line-2"></div>
+                                    <div class="row">
+
+                                    
+                                    <div class="col-md-4">
+                                        <div class="pic mt-2" style="border-radius: 10px;border-right: 5px solid green;border-bottom: 5px solid green;">
+                                            <img src="{% static 'web/images/principal.jpg' %}"  alt="img" style="border-radius: 5px;">
+                                            
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="content col-md-8">
+                                        <p style="text-align: justify;">Welcome to Jamia Nadwiyya Women's Arabic College, Edavanna, where the light of knowledge illuminates hearts and minds. Since our establishment in 2013, we have been dedicated to nurturing empowered women deeply rooted in Islamic principles and academic excellence. </p>
+                                        <p style="text-align: justify;">Our esteemed institution has been a beacon of hope for women seeking quality education in oriental languages and culture. Through our commitment to providing a supportive and inclusive environment, we strive to uplift not only our students but also the communities they serve.</p>
+                                    </div>
+                                    <div.row class="col-md-12">
+                                        <p style="text-align: justify;">At Jamia Nadwiyya, we recognize the importance of embracing diversity and empowering those from marginalized backgrounds. Our mission is to cultivate leaders who will make a positive impact on society, both locally and globally.</p>
+                                        <p style="text-align: justify;">I extend a warm invitation to all scholars, researchers, students, and parents to join us on this noble journey of knowledge and enlightenment. Together, let us embark on a path of transformation and societal upliftment through the power of education.</p>
+                                    <hr style="padding: 0;margin: 0;height: 2px;">  
+                                    <h4 class="pt-2 m-0">P. Abdurahiman Farooqi</h4>
+                                    <p>Principal, Jamia Nadwiyya Women's College </p>
+                                    </div>
+                                </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- main-area-end -->
+        {% endblock %}

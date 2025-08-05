@@ -1,0 +1,48 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+       <main>
+            
+        {% include "web/partials/breadcrumb.html" %}
+           <!-- about-area -->
+            <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+                <div class="container">
+                    <div class="row">
+                        {% include "web/partials/about_sidebar.html"%}
+                        <div class="col-12 col-md-9 order-1 order-md-2"  >
+                            <section class="event-area-content py-50 pt-0">
+                                <div class="container">
+                                    <h4>{{title}}</h4> 
+                                    <div class="yellow-line-2"></div>
+                                    <div class="row">
+
+                                    
+                                    <div class="col-md-4">
+                                        <div class="pic mt-2" style="border-radius: 10px;border-right: 5px solid green;border-bottom: 5px solid green;">
+                                            <img src="{% static 'web/img/extra/Abdulla Koya.png' %}"  alt="img" style="border-radius: 5px;">
+                                            
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="content col-md-8">
+                                        <p class="text1 mt-4">Today, the role of Higher Education Institutions is not only to pursue academic excellence but also to motivate and empower the students to be lifelong learners, critical thinkers, and productive members of an ever-changing global society. Converting every individual into a self-reliant and independent citizen, Jamia Nadwiyya provides an environment of scholastic and co-scholastic activities.</p>
+                                    </div>
+                                    <div.row class="col-md-12 mt-1">
+                                        <p style="text-align: justify;">Today our world is changing at a speed of hundred miles an hour and we as educators need to reflect on this entire system of Education prevailed in our institutions. Our teaching notion must be "To Motivate the Late bloomers, to mold the Mediocre and To Challenge the Gifted". The prime motto of Jamia Nadwiyya is to provide good quality modern education including a strong component of religious ethics, cultural values, environmental awareness and physical education to talented children in Kerala irrespective of their family's socio-economic condition.</p>
+                                        <p style="text-align: justify;">Committed and supportive management, dedicated teachers, and caring and cooperative parents blend harmoniously to create this renowned institution.</p>
+                                        <p  style="text-align: justify;">I congratulate the entire students and teachers of Jamia Nadwiyya for their hard work and dedication to making this institution a reputable Centre of Higher Education. The reflection of the students' and teachers' creativity is the epitome of the glory of Jamia Nadwiyya. I am sure that the positive attitude, hard work, sustained efforts and innovative ideas being exhibited by our beloved students and teachers will surely stir the mind of our society and take them to the fantastic world of unalloyed joy and pleasure. "Success comes to those who work hard and stays with those who don't take rest on the laurels of the past." With warm wishes and God's blessings.</p>
+                                        <hr style="padding: 0;margin: 0;height: 2px;">  
+                                    <h4 class="pt-2 m-0">T. P. Abdullah Koya Madani</h4>
+                                    <p>Chairman-Board of Trustees </p>
+                                    </div>
+                                </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- main-area-end -->
+        {% endblock %}

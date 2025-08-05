@@ -1,0 +1,73 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class=" service-details-two moc  pricing-area   pt-60 pb-60 p-relative fix">
+        <div class="container">
+            <div class="row justify-content-center align-items-end mb-50">
+                <div class="col-xl-5 col-lg-10 col-md-12">                            
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item" style="width:50%">
+                            <span class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#club" role="tab">MoU</span>
+                        </li>
+                        <li class="nav-item" style="width:50%">
+                            <span class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#forum" role="tab">Gallery</span>
+                        </li>                              
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="club" role="tabpanel">
+                    <div class="accordion" id="accordionExample">
+                        {% for i in instances %}                
+                            <div class="service-box mb-30 wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">                        
+                                <div class="row justify-content-center align-items-center">
+                                    <div class="col-lg-1 col-12 text-center"><div class="td-numner">0{{ forloop.counter }}</div></div>  
+                                    <div class="col-lg-6 col-10 text-center">
+                                        <h3>{{ i.name }}</h3>
+                                    </div>
+                                    <div class="col-lg-4 col-md-12 ">
+                                        {% if i.mou_file %}
+                                        <div class="custom-download-btn">
+                                            <a href="{{ i.mou_file.url }}">MoU <i class="fa-regular fa-download"></i></a>
+                                        </div>
+                                        {% endif %}
+                                        {% if i.activity_report %}
+                                        <div class="custom-download-btn">
+                                            <a href="{{ i.activity_report.url }}">Activity Report <i class="fa-regular fa-download"></i></a>
+                                        </div>
+                                        {% endif %}
+                                        {% if i.collaboration %}
+                                        <div class="custom-download-btn">
+                                            <a href="{{ i.collaboration.url }}">Collaboration <i class="fa-regular fa-download"></i></a>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div> 
+                            </div> 
+                        {% endfor %}
+                    </div>     
+                </div>
+                
+                <div class="tab-pane fade" id="forum" role="tabpanel">
+                    <div class="accordion" id="accordionExample2">
+                        <div class="row">
+                            {% for i in images %}
+                                <div class="col-12 col-sm-6 col-md-4 text-center">
+                                    <div class="cust-box2 card-image" data-fancybox="gallery">
+                                        <img src="{% if i.image %}{{ i.image.url }}{% else %}{% static 'web/images/union_member.png' %}{% endif %}" alt="{{ i.name }}">
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+</main>
+{% endblock %}

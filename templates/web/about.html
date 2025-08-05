@@ -1,0 +1,30 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+       <main>
+        {% include "web/partials/breadcrumb.html" %}
+           <!-- about-area -->
+            <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+                <div class="container">
+                    <div class="row">
+                        {% include "web/partials/about_sidebar.html"%}
+                        <div class="col-12 col-md-9 order-1 order-md-2"  >
+                            <p class="head1"> About Jamia Nadwiyya</p>
+                            <div class="yellow-line-2"></div>
+                            <p class="text1 mt-3">
+                                Jamia Nadwiyya is a Muslim Minority Institution established and maintained by the Kerala Nadvathul Mujahideen (KNM), a socio-cultural-educational renaissance movement of Kerala. The vision of the Institution is to progress as a deemed-to-be university of international standards. The role of classical languages like Persian and Arabic in preserving the cultural heritage, in maintaining social harmony and in promoting national unity and integrity, needs to be given more significance. Arabic and Persian are irrefutable legacies of our culture and these twin languages have made tremendous contributions for the enrichment of the composite culture of our great nation. The development of science and technology has also definitely played an important role in the development of this cultural progression.
+                            </p>
+                            <p class="head1 mt-4"> Jamia Nadwiyya Women's Arabic College</p>
+                            <div class="yellow-line-2"></div>
+                            <p class="text1 mt-3">
+                                Jamia Nadwiyya has been promoting higher education for girls. Accordingly, an Arabic College - exclusively for women - was established in 2013 as a recognized college affiliated to the University of Calicut. This is a self-financing college offering BA Afzal-ul-ulama Preliminary and BA Afzal-ul-ulama Degree. A large number of girls enter the College for study and exit cheerfully to serve the community.
+                            </p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- main-area-end -->
+        {% endblock %}

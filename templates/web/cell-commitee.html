@@ -1,0 +1,32 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container">
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2">
+                    <div class="row">
+                        {% for cell_committee in cell_committees %}
+                        <div class="col-12 col-sm-6 col-md-6 text-center">
+                            <div class="cust-box">
+                                <img src="{{cell_committee.image.url}}" alt="" />
+                                <div class="container">
+                                    <h3 class="mainhead">{{cell_committee.title}}</h3>
+                                    <p>{{cell_committee.description|truncatechars:90}}</p>
+                                    <a href="{{cell_committee.get_absolute_url}}"><button class="btn mybtn-primary">Know
+                                            More</button></a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section  class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/iqac_sidebar.html"%}
+                <div class="col-12 iqac services-box  col-md-9 order-1 order-md-2" >
+                   
+                    {% if is_iqac_composition%}
+                    <p class="head1">{{title}}</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1 mt-3">{{instance.content|safe}}</p>
+                    <div class="row mt-3">
+                        <table class="table table-bordered table-hover">
+                            {% for i in instance.get_members %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td>{{i.name}}</td>
+                                <td>{{i.designation}}</td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+
+                    {% elif is_iqac_objective %}
+                    <p class="head1">{{title}}</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1 mt-3">{{instance.objective|safe}}</p>
+
+                    {% elif is_iqac_vision %}
+                    <p class="head1">Vision</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1 mt-3">{{instance.vision|safe}}</p>
+                    <p class="head1">Mission</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1 mt-3">{{instance.mission|safe}}</p>
+
+                    {% elif is_iqac_functions %}
+                    <p class="head1">Functions</p>
+                    <div class="yellow-line-2"></div>
+                    <p class="text1 mt-3 iqac_function">{{instance.functions|safe}}</p>
+
+                    {% elif is_iqac_anual_report %}
+                        {% if instance.get_annual_report %}
+                            <div class="row mt-3">
+                                {% for i in instance.get_annual_report %}
+                                <div class="col-md-6 col-lg-3 col-sm-6 col-6">
+                                    <div class="custom-download-btn mb-3">
+                                        <a href="{{i.file.url}}" >{{ forloop.counter }}. {{i.name}} <i class="fa-regular fa-download"></i></a>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text1 mt-3">No Report Available</p>
+                        {% endif %}
+                    {% elif is_iqac_minutes %}
+                        {% if instance.get_minute %}
+                            <div class="row mt-3">
+                                {% for i in instance.get_minute %}
+                                <div class="col-md-6 col-lg-3 col-sm-6 col-6">
+                                    <div class="custom-download-btn mb-3">
+                                    <a href="{{i.file.url}}" >{{ forloop.counter }}. {{i.name}} <i class="fa-regular fa-download"></i></a>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text1 mt-3">No Report Available</p>
+                        {% endif %}
+
+                    {% elif is_iqac_feedback_forms %}
+                        {% if instance.get_feedback %}
+                            <div class="row mt-3">
+                            {% for i in instance.get_feedback %}
+                            <div class="col-md-6 col-lg-3 col-sm-6 col-6 mb-2 f-15">
+                                <div class="custom-download-btn mb-3">
+                                    <a href="{{i.file.url}}">{{ forloop.counter }}. {{i.name}} <i class="fa-regular fa-download"></i></a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text1 mt-3">No Report Available</p>
+                        {% endif %}
+                    {% elif is_iqac_ssr %}
+                        {% if instance.get_ssr %}
+                            <div class="row mt-3">
+                            {% for i in instance.get_ssr %}
+                            <div class="col-md-6 col-lg-3 col-6">
+                                <div class="custom-download-btn mb-3">
+                                    <a href="{{i.file.url}}">{{ forloop.counter }}. {{i.name}} <i class="fa-regular fa-download"></i></a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text1 mt-3">No Report Available</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}
+

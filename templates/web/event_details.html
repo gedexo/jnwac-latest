@@ -1,0 +1,123 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="inner-blog b-details-p pt-60 pb-60">
+        <div class="container">
+            <div class="row">
+                {% if is_update %}
+                <div class="col-lg-8">
+                    <div class="blog-details-wrap">
+                        <div class="details__content pb-30">
+                            <h2>{{instance.name}}</h2> 
+                            <div class="meta-info">
+                                <ul>
+                                    <li><i class="fa-light fa-location-dot"></i> {{instance.place}}  </li>
+                                    <li><i class="fal fa-calendar-alt"></i> {{ instance.date|date:"j" }} {{ instance.date|date:"S" }} {{ instance.date|date:"F" }}  {{ instance.date|date:"Y" }}</li>
+                                </ul>
+                            </div>
+                            
+                            <p>{{instance.description|safe}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="updates-active">
+                        {% for i in instance.get_other_updates %}
+                        <div class="single-update">
+                            <div class="card" >
+                                <div class="card-body">
+                                    <div class="update-head">
+                                        <div class="update-date">
+                                            <span>{{ i.date|date:"d" }}</span>
+                                            <span> {{ i.date|date:"F" }}</span>
+                                            <span>{{ i.date|date:"Y" }}</span>
+                                        </div>
+                                        <div class="update-titles">
+                                            <h5 class="card-title">{{i.name}}</h5>
+                                            <div class="upadte-subtitle"> 
+                                                <div>
+                                                    <i class="fa-light fa-location-dot"></i>{{i.place}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text  p-0 m-0">{{i.description}}</p>
+                                    <a href="{{i.get_absolute_url}}" class="card-link">read more</a>
+                                </div>
+                            </div>
+                        </div>
+                       {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-lg-8">
+                    <div class="blog-details-wrap">
+                        <div class="details__content pb-30">
+                            <h2>{{instance.name}}</h2> 
+                            <div class="meta-info">
+                                <ul>
+                                    <li><i class="fa-light fa-location-dot"></i> {{instance.place}}  </li>
+                                    <li><i class="fal fa-calendar-alt"></i> {{ instance.date|date:"j" }} {{ instance.date|date:"S" }} {{ instance.date|date:"F" }}  {{ instance.date|date:"Y" }}</li>
+                                </ul>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6 col-12">
+                                    <div class="cust-box2 card-image" data-fancybox="gallery">
+                                        <img  src="{% if instance.cover_image %} {{instance.cover_image.url}} {% else %} https://via.placeholder.com/600x400 {% endif %}" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-12">
+                                    <p>{{instance.description|safe}}</p>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                {% for i in instance.get_images %}
+                                <div class="col-12 col-sm-6 col-md-4 text-center">
+                                    <div class="cust-box2 card-image" data-fancybox="gallery">
+                                        <img src="{% if i.image %} {{i.image.url}} {% else %} https://via.placeholder.com/600x400 {% endif %}" alt="">
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="updates-active">
+                        {% for i in instance.get_other_events %}
+                        <div class="single-update">
+                            <div class="card" >
+                                <div class="card-body">
+                                    <div class="update-head">
+                                        <div class="update-date">
+                                            <span>{{ i.date|date:"d" }}</span>
+                                            <span> {{ i.date|date:"F" }}</span>
+                                            <span>{{ i.date|date:"Y" }}</span>
+                                        </div>
+                                        <div class="update-titles">
+                                            <h5 class="card-title">{{i.name}}</h5>
+                                            <div class="upadte-subtitle"> 
+                                                <div>
+                                                    <i class="fa-light fa-location-dot"></i>{{i.place}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="card-text  p-0 m-0">{{i.description}}</p>
+                                    <a href="{{i.get_absolute_url}}" class="card-link">read more</a>
+                                </div>
+                            </div>
+                        </div>
+                       {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+

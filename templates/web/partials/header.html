@@ -1,0 +1,171 @@
+{% load static %}
+
+<header class="header-area header-three">  
+    <div class="header-top second-header d-none d-md-block">
+          <div class="container">
+              <div class="row align-items-center">  
+                   <div class="col-lg-7 col-md-7 d-none d-md-block">
+                       <div class="header-cta">
+                          <ul>
+                             {% comment %} <li>
+                                <div class="call-box">
+                                   <div class="icon">
+                                      <i class="fa-regular fa-phone"></i>
+                                   </div>
+                                   <div class="text">                                            
+                                      <strong><a href="tel:{{site.number}}">{{site.number}}</a></strong>                                              
+                                   </div>
+                                </div>
+                             </li>
+                             <li>
+                                <div class="call-box">
+                                   <div class="icon">
+                                     <i class="fa-regular fa-envelope"></i>
+                                   </div>
+                                   <div class="text">                                            
+                                      <strong><a href="mailto:{{site.email}}"> {{site.email}}  </a></strong>                                               
+                                   </div>
+                                </div>
+                             </li>   {% endcomment %}
+                             <li class="header-social">
+                                <span>
+                                    <a href="{{site.facebook_url}}" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="{{site.instagram_url}}" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>  
+                                    <a href="{{site.youtube_url}}" title="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+                                </span>    
+                             </li>           
+                               
+                          </ul>
+                       </div> 
+                  </div>
+                  <div class="col-lg-5 col-md-5 text-right d-none d-md-block header-top-right">
+                      <li class="d-inline-block"><a href="{% url 'web:alumni' %}"> Alumni</a></li>
+                      <li class="d-inline-block"><a href="{% url 'web:notification' %}"> Notification</a></li>
+                      <li class="d-inline-block"><a href="{% url 'web:news' %}"> News</a></li>
+                      <li class="d-inline-block"><a href="http://library.jnwac.org/">Library</a></li>
+                      <li class="d-inline-block"><a href="{% url 'web:gallery_facilities' %}">Gallery</a></li>
+                      <li class="d-inline-block"><a href="{% url 'web:contact' %}">Contact Us</a> </li>
+                  </div>                        
+              </div>
+          </div>
+      </div>		
+        <div id="header-sticky" class="menu-area">
+          <div class="container">
+              <div class="second-menu">
+                  <div class="row align-items-center">
+                       <div class="col-xl-3 col-lg-2">
+                          <div class="logo">
+                              <a href="{% url 'web:index' %}"><img src="{% static 'web/images/jamia-logo1.png' %}" alt="logo"></a>
+                          </div>
+                      </div>
+                     <div class="col-xl-9 col-lg-7">
+                        
+                          <div class="main-menu text-end text-xl-right">
+                              <nav id="mobile-menu">
+                                    <ul>
+                                        <li><a href="/">Home</a></li>
+                                        <li class="has-sub"><a href="#">About Us</a>
+                                            <ul>
+                                                <li><a href="{% url 'web:about' %}">About JNE</a></li>
+                                                <li><a href="{% url 'web:foundation' %}">Foundation</a></li>
+                                                <li><a href="{% url 'web:vision_mission' %}">Vision & Mission</a></li>
+                                                <li><a href="{% url 'web:educational_goals' %}">Educational Goals</a></li>
+                                                <li><a href="{% url 'web:education_policy' %}">Education Policy</a></li>
+                                                <li><a href="{% url 'web:principal' %}">Principal</a></li>
+                                                <li><a href="{% url 'web:management' %}">Management</a></li>
+                                                <li><a href="{% url 'web:code_of_conduct' %}">Code Of Conduct</a></li>
+                                                <li><a href="{% url 'web:organogram' %}">Organogram</a></li>
+                                                <li><a href="{% url 'web:rti' %}">RTI Declaration</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="has-sub"><a href="#">Academics</a>
+                                            <ul>
+                                                <li><a href="{% url 'web:courses' %}">Programmes</a></li>
+                                                <li><a href="{% url 'web:plos_file' %}">Programme PLOs</a></li>
+                                                <li><a href="{% url 'web:policydocument_file' %}">Policy Documents</a></li>
+                                                <li><a href="{% url 'web:facilities' %}">Facilities</a></li>
+                                                <li><a href="{% url 'web:internal_examination' %}">Internal Examination Cell</a></li>
+                                                <li><a href="{% url 'web:addoncourse' %}">Add-On Certificate Courses</a></li>
+                                                <li><a href="{% url 'web:acadamicannualreport' %}">Annual Reports</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="has-sub"><a href="#">Faculty</a>
+                                            <ul>
+                                                <li><a href="{% url 'web:faculty' %}">Teaching Staff</a></li>
+                                                <li><a href="{% url 'web:Non-Teaching-Staff' %}">Non-Teaching Staff</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="has-sub">
+                                            <a href="">Students zone</a>
+                                            <ul>													
+                                                <li><a href="{% url 'web:club_forum' %}">Clubs and Forums</a></li>
+                                                <li><a href="{% url 'web:student_union' %}">Student Union</a></li>
+                                                <li><a href="{% url 'web:pta' %}">PTA</a></li>
+                                                <li><a href="{% url 'web:scholarships' %}">Scholarships</a></li>
+                                                <li><a href="{% url 'web:support_counseling' %}">Student Support & Counseling</a></li>
+                                                <li><a href="{% url 'web:achievements' %}">Achievements and Awards</a></li>
+                                                <li><a href="{% url 'web:extensionactivity' %}">Extension Activities</a></li>
+                                                <li><a href="{% url 'web:bestpractice' %}">Best Practices</a></li>
+                                                <li><a href="{% url 'web:cell-commitee' %}">Cells and Committees</a></li>
+                                                <li><a href="{% url 'web:forms_to_download' %}">Forms to Download</a></li>
+                                                <li><a href="{% url 'web:grievance_redressal_form' %}">Grievance Redressal Form</a></li>
+                                            </ul>
+                                        </li>  
+                                        <!-- <li class="has-sub">
+                                            <a href="">Facilities</a>
+                                            <ul>													
+                                                <li><a href="{% url 'web:facilities' %}">Hostels</a></li>
+                                                <li><a href="{% url 'web:facilities' %}">Library</a></li>
+                                                <li><a href="{% url 'web:facilities' %}">Masjid</a></li>
+                                                <li><a href="{% url 'web:facilities' %}">Sports Facilities</a></li>
+                                            </ul>
+                                        </li>   -->
+                                        <li class="has-sub"><a href="#">IQAC</a>
+                                          <ul>
+                                              <li><a href="{% url 'web:iqac_composition' %}">Composition</a></li>
+                                              <li><a href="{% url 'web:iqac_objective' %}">Objective</a></li>
+                                              <li><a href="{% url 'web:iqac_vision' %}">Vision & Mission</a></li>
+                                              <li><a href="{% url 'web:iqac_functions' %}">Functions</a></li>
+                                              <li><a href="{% url 'web:iqac_anual_report' %}">Annual Report</a></li>
+                                              <li><a href="{% url 'web:iqac_minutes' %}">Minutes</a></li>
+                                              <li><a href="{% url 'web:iqac_feedback_forms' %}">Feedback forms</a></li>
+                                              <li><a href="{% url 'web:iqac_ssr' %}">SSR Documents</a></li>
+                                              <li><a href="{% url 'web:feedback' %}">Feedbacks</a></li>
+                                            </ul>
+                                        </li>
+                                     
+                                        
+                                        <li class="has-sub"><a href="#">Publications</a>
+                                            <ul>
+                                                <li><a href="{% url 'web:publication' %}?category=mishkaath-printed-magazine">Mishkaath Printed Magazines</a></li>
+                                                <li><a href="{% url 'web:publication' %}?category=arabic-magazines">Arabic Magazines</a></li>
+                                                <li><a href="{% url 'web:publication' %}?category=teacher-publications">Teachers' Publications</a></li>
+                                                <li><a href="{% url 'web:publication' %}?category=student-publications">Students' Publications</a></li>
+                                                <li><a href="{% url 'web:publication' %}?category=research-publications">Research & Publications</a></li>
+                                                <li><a href="{% url 'web:publication' %}?category=manuscripts">Manuscripts</a></li>
+                                                <li><a href="{% url 'web:publication' %}?category=other">Other</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="{% url 'web:research' %}">Research</a></li>
+                                        <li><a href="{% url 'web:mou' %}">MoU</a></li>
+                                        <li class=" d-sm-block d-lg-none"><a href="{% url 'web:notification' %}">Notification</a></li>
+                                        <li class=" d-sm-block d-lg-none"><a href="{% url 'web:news' %}">News</a></li>
+                                        <li class=" d-sm-block d-lg-none"><a href="{% url 'web:gallery_facilities' %}">Gallery</a></li>
+                                        <li class=" d-sm-block d-lg-none"><a href="{% url 'web:contact' %}">Contact</a></li>
+                                  </ul>
+                              </nav>
+                          </div>
+                      </div>   
+                      
+                      
+                          <div class="col-12">
+                              <div class="mobile-menu"></div>
+                          </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </header>
+

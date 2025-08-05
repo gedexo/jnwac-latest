@@ -1,0 +1,18 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section id="pricing" class="about-area2 about-p pricing-area pt-60  pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2" >
+                    <p class="head4 ">{{instance.content |safe}}</p>
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}

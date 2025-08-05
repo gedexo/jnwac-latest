@@ -1,0 +1,70 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class=" service-details-two moc  pricing-area   pt-60 pb-60 p-relative fix">
+        <div class="container">
+            <div class="row justify-content-center align-items-end mb-50">
+                <div class="col-xl-5 col-lg-10 col-md-12">
+                    <ul class="nav nav-tabs">
+                        <li class="nav-item" style="width:50%">
+                            <span class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#club"
+                                role="tab">Alumni</span>
+                        </li>
+                        <li class="nav-item" style="width:50%">
+                            <span class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#forum"
+                                role="tab">Activities</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="club" role="tabpanel">
+                    <div class="accordion" id="accordionExample">
+                        <div class="col-12 col-md-12 order-1 order-md-2">
+                            <div class="row d-flex justify-content-center">
+                                {% for i in instances %}
+                                <div class="col-12 col-sm-6 col-md-3 col-lg-3 text-center">
+                                    <div class="cust-box">
+                                        <img src="{% if i.image %}{{ i.image.url }}{% else %}{% static 'web/images/user.png' %}{% endif %}"
+                                            alt="{{ i.name }}" class="t-img">
+                                        <p class="t-name">{{ i.name }}</p>
+                                        <p class="t-title">{{ i.designation }}</p>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="tab-pane fade" id="forum" role="tabpanel">
+                    <div class="accordion" id="accordionExample2">
+                        <div class="col-12 col-md-9 order-1 order-md-2">
+                            <div class="row d-flex justify-content-center">
+                                {% for alumni in alumnies %}
+                                <div class="col-12 col-sm-6 col-md-3 text-center">
+                                    <div class="cust-box" style="height: 95%;">
+                                        <img src="{% if alumni.image %}{{ alumni.image.url }}{% else %}{% static 'web/images/user.png' %}{% endif %}"
+                                            alt="{{ alumni.title }}" class="t-img" data-src="{{ alumni.image.url }}"
+                                            data-fancybox="{{ alumni.title }}">
+                                        <div class="container">
+                                            <p class="t-name" style=" text-align: left; font-size: 16px; font-weight: 500;">{{ alumni.title }}</p>
+                                        </div>
+                                        <!-- Adjusted to match the alumni data -->
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+</main>
+{% endblock %}

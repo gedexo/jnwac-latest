@@ -1,0 +1,178 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+{% include "web/partials/breadcrumb.html" %}
+
+<div class="innercont">
+    <div class="container-fluid cmpad">
+        <div class="row">
+            {% comment %} {% include "web/partials/academic_sidebar.html"%} {% endcomment %}
+            <div class="incontent" data-aos="fade-up">
+                <div class="row">
+
+                    <div class="tabshoriz" data-aos="fade-in">
+                        <ul class="nav nav-tabs mytabnav" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="home-tab" data-bs-toggle="tab"
+                                    data-bs-target="#home-tab-pane" type="button" role="tab"
+                                    aria-controls="home-tab-pane" aria-selected="true">Committee</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="profile-tab" data-bs-toggle="tab"
+                                    data-bs-target="#profile-tab-pane" type="button" role="tab"
+                                    aria-controls="profile-tab-pane" aria-selected="false">Policy document</button>
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="guidelines-tab" data-bs-toggle="tab"
+                                    data-bs-target="#guidelines-tab-pane" type="button" role="tab"
+                                    aria-controls="guidelines-tab-pane" aria-selected="false">Guidelines</button>
+                            </li>
+
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="re-exam-tab" data-bs-toggle="tab"
+                                    data-bs-target="#re-exam-tab-pane" type="button" role="tab"
+                                    aria-controls="re-exam-tab-pane" aria-selected="false">Re Examination </button>
+                            </li>
+
+                        </ul>
+
+                        <div class="tab-content mytabcontent" id="myTabContent">
+                            <div class="tab-pane fade show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+                                <div style="height: 5vh;"></div>
+                                <div class="container">
+                                <div class="row row-cols-xxl-5 row-cols-xl-4 row-cols-lg-3 row-cols-md-4 row-cols-sm-3 row-cols-2 g-3">
+                                    {% for i in committee %}
+                                    <div class="col-12 col-sm-6 col-md-3 text-center">
+                                        <div class="cust-box" >
+                                            <img src="{% if i.image %} {{i.image.url}} {% else %} {% static 'web/images/user.png' %} {% endif %}" class="t-img">
+                                            <p class="t-name">{{i.name}}</p>
+                                            <p class="t-title">{{i.designation}}</p>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div><!-- row -->
+                                </div>
+                            </div><!-- tab -->
+
+                            <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                                <div class="container">
+                                    <div style="height: 5vh;"></div>
+                                <div class="accordion myaccordion" id="accordionDated" data-aos="fade-in">
+                                    <div class="accordion-item">
+                                        <div id="dtcollapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionDated">
+                                            <div class="accordion-body">
+                                                <div class="incontent" data-aos="fade-up">
+                                                    <div class="row">
+                                                        <table class="mytable">
+                                                            <tbody>
+                                                                
+                                                                {% for i in policy %}
+                                                                    {% if i.file %}
+                                                                        <tr>
+                                                                            <td> {{i.name}}</td>
+                                                                            <td style="width:250px;text-align:center;"><a href="{{i.file.url}}" target="_blank" class="btn mybtn-primary">Download <i class="fa-solid fa-file-arrow-down ms-2"></i></a></td>
+                                                                        </tr>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                                
+                                                            </tbody>
+                                                        </table>
+                                                    </div><!-- row -->
+                                                </div><!-- incontent -->
+                                            </div><!-- accordion-body -->
+                                        </div><!-- dtcollapseOne -->
+                                    </div><!-- accordion-item -->
+                                </div><!-- accordion -->
+                                <div style="height: 10vh;"></div>
+                                </div>
+                            </div><!-- tab -->
+
+                            <div class="tab-pane fade" id="guidelines-tab-pane" role="tabpanel" aria-labelledby="guidelines-tab" tabindex="0">
+                                <div class="incontent" data-aos="fade-up">
+
+                                    <div class="row">
+                                        <div class="textcontent">
+                                            <div style="height: 5vh;"></div>
+                                            <h2 class="mainhead text-center" >Guidelines</h2>
+                                            <ul class="listbull pb-3">
+                                                {% for i in guidelines %}
+                                                <li class="text-center">{{i.guideline}}</li>
+                                                {% endfor %}
+                                            </ul>
+                                            <div style="height: 10vh;"></div>
+                            
+                                        </div><!-- col -->
+                                    </div><!-- row -->
+                                </div><!-- incontent -->
+                            </div><!-- tab -->
+
+                            {% comment %} <div class="tab-pane fade" id="grievance-tab-pane" role="tabpanel" aria-labelledby="grievance-tab" tabindex="0">
+                               
+                                
+                                <div class="row align-items-center">
+                
+                 
+                                    <div class="col-lg-12 mt-3">
+                                    <div class="contact-bg03">                             
+                                    <form action="{% url 'web:internal_examination' %}?form_type=grievance" method="post" class="contact-form redressal-form ajax reload " >
+                                        {% csrf_token %}
+                                        <div class="row">
+                                            {{ grievance_form.as_p }}
+                                            <div class="slider-btn  text-center">                                          
+                                                <button type="submit" class="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">Make An Request <i class="fal fa-long-arrow-right"></i></button>				
+                                    </div>  
+                                        </div>
+                                    
+                                        </form>
+                                        
+                                        </div>
+                                    
+                                    </div>
+
+                                </div>
+
+                            </div><!-- tab --> {% endcomment %}
+
+                            <div class="tab-pane fade" id="re-exam-tab-pane" role="tabpanel" aria-labelledby="re-exam-tab" tabindex="0">
+                               
+                                
+                                <div class="row align-items-center">
+                
+                 
+                                    <div class="col-lg-12 mt-3">
+                                    <div class="contact-bg03">                             
+                                    <form action="{% url 'web:internal_examination' %}?form_type=reexamination" method="post" class="contact-form redressal-form ajax reload " >
+                                        {% csrf_token %}
+                                        <div class="row">
+                                            {{ reexamination_form.as_p }}
+                                            <div class="slider-btn  text-center">                                          
+                                                <button type="submit" class="btn ss-btn" data-animation="fadeInRight" data-delay=".8s">Make An Request <i class="fal fa-long-arrow-right"></i></button>				
+                                    </div> 
+
+                                        </div>
+                                    
+                                        </form>
+                                        
+                                        </div>
+                                    
+                                    </div>
+
+                                </div>
+
+                            </div><!-- tab -->
+
+                        </div><!-- tabcontent -->
+                    </div><!-- tabshoriz -->
+
+                </div><!-- row -->
+            </div><!-- incontent -->
+        </div><!-- row -->
+    </div><!-- container-fluid -->
+</div><!-- innercont -->
+
+{% endblock %}
+
+{% block script %}
+{% include "web/partials/form_ajax.html" %}
+{% endblock %}

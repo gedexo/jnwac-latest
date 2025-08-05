@@ -1,0 +1,30 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <!-- about-area -->
+    <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+        <div class="container">
+            <div class="row">
+                {% include "web/partials/about_sidebar.html"%}
+                <div class="col-12  services-box col-md-9 order-1 order-md-2"  >
+                    <p class="head1">Educational Goals </p>
+                    <div class="yellow-line-2"></div>
+                    <ul>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To conduct academic and professional programs based on the relevant needs of the beneficiaries.</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To produce graduates with knowledge, professional competency, soft skills, social responsibility and accountability</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To cultivate among students scientific methods, critical thinking, creative and innovative problem solving and autonomy in decision making</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To foster development and innovation activities in collaboration with the society and the government for the prosperity of the Nation</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To equip students with leadership and teamwork skills as well as develop communication and life-long learning skills</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To cultivate among students scientific methods, critical thinking, creative and innovative problem solving and autonomy in decision making</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To develop entrepreneurial and managerial skills amongst students</li>
+                        <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>To instill an appreciation of the arts and cultural values and awareness of healthy lifestyles amongst students</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

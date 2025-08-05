@@ -1,0 +1,97 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+        <title>{{title}} | Jamia Nadwiyya Edavanna</title>
+        <!-- Primary Meta Tags --> 
+        <meta name="title" content="Home | Jamia Nadwiyya Edavanna" />
+        <meta name="description" content="Educational innovations pave way for educational excellence. Unless an educational institution becomes innovative; it cannot contribute to the development of the nation." />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://jnwac.org/" />
+        <meta property="og:title" content="Home | Jamia Nadwiyya Edavanna" />
+        <meta property="og:description" content="Educational innovations pave way for educational excellence. Unless an educational institution becomes innovative; it cannot contribute to the development of the nation." />
+        <meta property="og:image" content="{% static 'web/images/meta_img.png' %}" />
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://jnwac.org/" />
+        <meta property="twitter:title" content="Home | Jamia Nadwiyya Edavanna" />
+        <meta property="twitter:description" content="Educational innovations pave way for educational excellence. Unless an educational institution becomes innovative; it cannot contribute to the development of the nation." />
+        <meta property="twitter:image" content="{% static 'web/images/meta_img.png' %}" />
+
+		<link rel="shortcut icon" type="image/x-icon" href="/static/web/images/jne-logo.png">
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+		<!-- CSS here -->
+        <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/animate.min.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/magnific-popup.css' %}">
+        <link rel="stylesheet" href="{% static 'web/fontawesome/css/all.min.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/dripicons.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/slick.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/meanmenu.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/default.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/responsive.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/custom.css' %}">
+        <link rel="stylesheet" href="{% static 'web/css/icon.css' %}">
+        <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+/>
+        {% block css %}{% endblock %}
+    </head>
+    <body>
+
+  {% include "web/partials/header.html" %}   
+  {% block content %}{% endblock %}
+
+<!-- sidebar -->
+<a href="{% url "web:forms_to_download" %}">
+  <div class="sidebar">
+    <div class="left-box"></div>
+  </div>
+</a>
+<!-- Sidebar End -->
+
+  {% include "web/partials/footer.html" %}
+
+
+  <script src="{% static 'web/js/vendor/modernizr-3.5.0.min.js' %}"></script>
+  <script src="{% static 'web/js/vendor/jquery.min.js' %}"></script>
+  <script src="{% static 'web/js/popper.min.js' %}"></script>
+  <script src="{% static 'web/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'web/js/slick.min.js' %}"></script>
+  <script src="{% static 'web/js/ajax-form.js' %}"></script>
+  <script src="{% static 'web/js/paroller.js' %}"></script>
+  <script src="{% static 'web/js/wow.min.js' %}"></script>
+  <script src="{% static 'web/js/js_isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'web/js/imagesloaded.min.js' %}"></script>
+  <script src="{% static 'web/js/parallax.min.js' %}"></script>
+  <script src="{% static 'web/js/jquery.waypoints.min.js' %}"></script>
+  <script src="{% static 'web/js/jquery.counterup.min.js' %}"></script>
+  <script src="{% static 'web/js/jquery.scrollUp.min.js' %}"></script>
+  <script src="{% static 'web/js/jquery.meanmenu.min.js' %}"></script>
+  <script src="{% static 'web/js/parallax-scroll.js' %}"></script>
+  <script src="{% static 'web/js/jquery.magnific-popup.min.js' %}"></script>
+  <script src="{% static 'web/js/element-in-view.js' %}"></script>
+  <script src="{% static 'web/js/main.js' %}"></script>
+  <script src="{% static "web/js/swiper.js" %}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+    AOS.init();
+
+    $(".sidebar").click(function () {
+      $(".sidebar .left-box").toggle("slide");
+    });
+
+  </script>
+  {% block script %}{% endblock %}
+</body>
+</html>

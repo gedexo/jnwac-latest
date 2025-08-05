@@ -1,0 +1,681 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+<style>
+    /* Define keyframes for zoom-in and zoom-out animation */
+    @keyframes zoom {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.1);
+            /* Zoom-in effect */
+        }
+
+        100% {
+            transform: scale(1);
+            /* Zoom-out effect */
+        }
+    }
+
+    #banner {
+    position: relative;
+    width: 100%;
+    max-height: 600px;
+    overflow: hidden;
+}
+
+.banner-image {
+    width: 100%;
+    height: 85vh; /* Sets the height for the container */
+    position: absolute;
+    background-position: center;
+    background-size: cover;
+    overflow: hidden; /* Ensures no overflow from the image */
+}
+
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover; /* Ensures the image covers the entire container */
+    animation: zoom 10s infinite; /* Apply the zoom animation */
+}
+
+.icons-column {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(3, 126, 65, 0) 0%, #565555 100%);
+    padding: 30px;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    min-width: 80px; /* Maintain a reasonable minimum width */
+}
+
+.item a {
+    color: #fff;
+    font-size: 24px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.item span {
+    display: block;
+    font-size: 14px;
+}
+
+/* Tablet Responsiveness */
+/* For tablets and devices with max-width of 1024px */
+@media (max-width: 1280px) {
+    .icons-column {
+        display: flex;
+        flex-wrap: wrap; /* Allows icons to wrap on smaller screens */
+        gap: 6px; /* Consistent gap between icons */
+        padding: 15px; /* Optional padding for better layout */
+    }
+
+    {% comment %} .item a {
+        font-size: 22px; /* Suitable font size for tablet screens */
+    }
+
+    .item span {
+        font-size: 13px; /* Suitable font size for span elements */
+    } {% endcomment %}
+    .swiper-wrapper{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        gap:5rem;
+        z-index: 1;
+        display: flex;
+        transition-property: transform;
+        transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+        box-sizing: content-box;
+    } 
+
+    .banner-image img {
+        width: 100%;
+        height: 60vh;
+}
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .icons-column {
+        display: flex;
+        flex-direction: row; /* Align icons in a row */
+        justify-content: space-around;
+        align-items: center;
+        gap: 8px; /* Consistent gap for mobile devices */
+        padding: 8px 5px;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(3, 126, 65, 0) 0%, rgb(2, 45, 22) 100%);
+    }
+
+    {% comment %} .item {
+        height: 12vh; /* Adjusted height based on viewport height */
+        min-width: 70px; /* Ensures a minimum width for each icon item */
+    }
+
+    .item a {
+        font-size: 20px; /* Font size suitable for mobile screens */
+    }
+
+    .item span {
+        font-size: 12px; /* Smaller font size for span elements */
+    } {% endcomment %}
+
+    .banner-image-img {
+        width: 100%;
+        height: 65vh;
+        position: absolute;
+        object-fit: cover;
+        animation: zoom 10s infinite;
+    }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+    
+    .icons-column {
+        gap: 5px;
+        flex-direction: row; /* Maintain row direction */
+        justify-content: space-between;
+        padding: 8px;
+    }
+
+    .banner-image {
+        height: 52vh; /* Adjusts height for smaller screens */
+    }
+
+    .banner-image img {
+        height: 50vh; /* Adjust image height */
+        animation: zoom 8s infinite; /* Adjust zoom timing */
+    }
+
+    .item {
+        margin: 10px 0;
+        height: 80px;
+        min-width: 60px; /* Ensure items fit within the design */
+    }
+    .swiper-wrapper{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        gap:0rem;
+        z-index: 1;
+        display: flex;
+        transition-property: transform;
+        transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+        box-sizing: content-box;
+    }
+
+    .item a {
+        font-size: 18px;
+    }
+
+    .item span {
+        font-size: 10px;
+    }
+
+    .swiper-container {
+        width: 100%;
+        padding: 10px 0; /* Adjust padding as needed */
+    }
+
+    .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: auto; /* Allows flexible width */
+    }
+
+    .icons-column .item {
+        width: 60px; /* Set a width that fits your design */
+    }
+}
+</style>
+<main>
+
+    <section id="banner">
+        <div class="slick-slider-banner">
+            {% for banner in banners %}
+            <div class="banner-image">
+                <img src="{{banner.image.url}}" alt="College Building">
+            </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-container icons-column">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:about' %}">
+                        <i class="icon fa-solid fa-circle-info"></i>
+                    </a>
+                    <span>About</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:facilities' %}">
+                        <i class="icon fa-solid fa-hotel"></i>
+                    </a>
+                    <span>Facilities</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:club_forum' %}">
+                        <i class="icon fa-solid fa-globe"></i>
+                    </a>
+                    <span>Club & Forum</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:student_union' %}">
+                        <i class="icon fa-solid fa-handshake-simple"></i>
+                    </a>
+                    <span>Union</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="https://library.jnwac.org/Lib">
+                        <i class="icon fa-solid fa-book-open"></i>
+                    </a>
+                    <span>Library</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:facilities' %}">
+                        <i class="icon fa-solid fa-images"></i>
+                    </a>
+                    <span>Gallery</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:publication' %}">
+                        <i class="icon fa-solid fa-person-chalkboard"></i>
+                    </a>
+                    <span>Publications</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url "web:acadamicannualreport" %}">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                    </a>
+                    <span>Annual Reports</span>
+                </div>
+                <div class="swiper-slide item">
+                    <a href="{% url 'web:contact' %}">
+                        <i class="icon fa-solid fa-phone"></i>
+                    </a>
+                    <span>Contact</span>
+                </div>
+            </div>
+            <!-- Add Pagination if needed -->
+            <div class="swiper-pagination"></div>
+        </div>
+
+    </section>
+
+    <section class="bg-01 announcement-slide-section">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-2 col-sm-12">
+                    <h2 class="md-news text-uppercase">Announcements <i class="fa fa-bullhorn pl-2" aria-hidden="true"
+                            style="margin-left: 8px;"></i></h2>
+                </div>
+                <div class="col-md-10 col-sm-12">
+                    <marquee scrollamount="8">
+                        {% for announcement in announcements %}
+                        <a href="{{announcement.link}}"> <i class="fa-solid fa-caret-right"></i> {{announcement.title|capfirst}}</a>
+                        {% endfor %}
+                    </marquee>
+                </div>
+                
+            </div>
+            <!--/.row-->
+        </div>
+        <!--/.container-->
+    </section>
+
+
+    <section class=" service-details-four py-50 p-relative fix">
+        <div class="container">
+            <div class="service-box  wow fadeInUp animated" data-animation="fadeInUp" data-delay=".4s">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+
+                        <div class="pic"
+                            style="border-radius: 15px;
+                            padding: 10px;
+                            box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;">
+                            <img src="{% static 'web/images/AD BLOCK.jpg' %}" alt="img" style="border-radius: 10px;">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mt-4">
+                        <h4 class="mb-3">About JNWAC</h4>
+                        <div class="yellow-line-2"></div>
+                        <p style="text-align: justify;">Jamia Nadwiyya has been promoting higher education for girls.
+                            Accordingly, an Arabic College - exclusively for women - was established in 2013 as a
+                            recognized college affiliated to the University of Calicut. This is a self-financing college
+                            offering BA Afzal-ul-ulama Preliminary and BA Afzal-ul-ulama Degree. A large number of girls
+                            enter the College for study and exit cheerfully to serve the community.</p>
+                        <a class="ml-auto " href="{% url 'web:about' %}"><button
+                                class="mb-3 happening-card-button ml-auto">Read More <i
+                                    class="fal fa-long-arrow-right ml-5"></i></button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container testimonial-custom ">
+        <div id="testimonial-slider" class="row testimonial-custom-active">
+
+            <div class="testimonial">
+                <div class="row ">
+                    <h3 class="mb-1 message-title">Principal's Message</h3>
+                    <div class="yellow-line-2 ml-10"></div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-4 col-12">
+                        <div class="pic">
+                            <img src="{% static 'web/images/pricipal.jpg' %}" alt="img">
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-12  p-2">
+                        <p style="text-align: justify;" class="">Welcome to <b>Jamia Nadwiyya Women's Arabic
+                                College,</b> Edavanna, where the light of knowledge illuminates hearts and minds. Since
+                            our establishment in 2013, we have been dedicated to nurturing empowered women deeply rooted
+                            in Islamic principles and academic excellence. </p>
+                        <p style="text-align: justify;">Our esteemed institution has been a beacon of hope for women
+                            seeking quality education in oriental languages and culture. Through our commitment to
+                            providing a supportive and inclusive environment, we strive to uplift not only our students
+                            but also the communities they serve.</p>
+                        <a class="ml-auto " href="{% url 'web:principal' %}"><button
+                                class="mb-3 happening-card-button ml-auto">Read More <i
+                                    class="fal fa-long-arrow-right ml-5"></i></button></a>
+                        <hr style="padding: 0;margin: 0;height: 2px;">
+                        <h4 class="pt-2 m-0">P. Abdurahiman Farooqi</h4>
+                        <p>Principal, Jamia Nadwiyya Women's College </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="row ">
+                    <h3 class="mb-1 message-title">Chairman's Message</h3>
+                    <div class="yellow-line-2 ml-10"></div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-3 col-12">
+                        <div class="pic">
+                            <img src="{% static 'web/img/extra/Abdulla Koya.png' %}" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 col-12  p-3 ">
+                        <p style="text-align: justify;">Today, the role of Higher Education Institutions is not only to
+                            pursue academic excellence but also to motivate and empower the students to be lifelong
+                            learners, critical thinkers, and productive members of an ever-changing global society.
+                            Converting every individual into a self-reliant and independent citizen, Jamia Nadwiyya
+                            provides an environment of scholastic and co-scholastic activities. </p>
+                        <p class="word-clamp-3" style="text-align: justify;">Today our world is changing at a speed of
+                            hundred miles an hour and we as educators need to reflect on this entire system of Education
+                            prevailed in our institutions. Our teaching notion must be "To Motivate the Late bloomers,
+                            to mold the Mediocre and To Challenge the Gifted". The prime motto of Jamia Nadwiyya is to
+                            provide good quality modern education including a strong component of religious ethics,
+                            cultural values, environmental awareness and physical education to talented children in
+                            Kerala irrespective of their family's socio-economic</p>
+                        <a class="ml-auto " href="{% url 'web:chairman' %}"><button
+                                class="mb-3 happening-card-button ml-auto">Read More <i
+                                    class="fal fa-long-arrow-right ml-5"></i></button></a>
+                        <hr style="padding: 0;margin: 0;height: 2px;">
+                        <h4 class="mt-2">T. P. Abdullah Koya Madani </h4>
+                        <small style="font-size: 15px;font-style: italic;">Chairman-Board of Trustees</small>
+                    </div>
+                </div>
+            </div>
+
+            {% comment %} <div class="testimonial">
+                <div class="row ">
+                    <h3 class="mb-1 message-title">Secretary's Message</h3>
+                    <div class="yellow-line-2 ml-10"></div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-3 col-12">
+                        <div class="pic">
+                            <img src="{% static 'web/img/extra/Abdussamad.png' %}" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 col-12  p-3">
+                        <p style="text-align: justify;margin-top: 5px;">Jamia Nadwiyya Edavanna (JNE) is a pioneer
+                            educational institution with an exciting history dating back to the early 1960s. JNE has an
+                            outstanding position in the reformist movements launched for the socio-cultural
+                            emancipation of the Muslim community in Kerala. It has been the flag bearer of progressive
+                            secondary and collegiate education in Kerala, India. </p>
+                        <p class="word-clamp-3 text1">The significance of its educational endeavor can be discerned
+                            vividly, in the backdrop of the overall backwardness of Indian Muslims elsewhere in India,
+                            who are still groping in darkness unable to absorb the valued Islamic culture and join the
+                            secular national mainstream. With the commitment to quality education in its DNA, JNE
+                            becomes the final link in the educational tradition of Kerala Muslims.</p>
+                        <a class="ml-auto " href="{% url 'web:secretary' %}"><button
+                                class="mb-3 happening-card-button ml-auto">Read More <i
+                                    class="fal fa-long-arrow-right ml-5"></i></button></a>
+                        <hr style="padding: 0;margin: 0;height: 2px;">
+                        <h4 class="mt-2">Prof.M.T. Abdussamad </h4>
+                        <small style="font-size: 15px;font-style: italic;">Secretary-Board of Trustees</small>
+                    </div>
+                </div>
+            </div> {% endcomment %}
+            <div class="testimonial">
+                <div class="row ">
+                    <h3 class="mb-1 message-title">The Message of Director</h3>
+                    <div class="yellow-line-2 ml-10"></div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-3 col-12">
+                        <div class="pic">
+                            <img src="{% static 'web/img/extra/Adil Atheef.png' %}" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 col-12  p-3">
+                        <p style="text-align: justify;margin-top: 5px;">Education is the most powerful weapon which we
+                            can use to change our society. Education is the manifestation of love and our most cherished
+                            ambitions. Education drives away ignorance and superstitions and leads us to righteous
+                            thought and action. It empowers us and enlarges the horizon of our minds. It energizes our
+                            society and enables every citizen to earn his living with respect and praise.</p>
+                        <p class="word-clamp-3"> In order to accomplish our vision and mission, we are prepared to take
+                            as much effort as possible for the betterment of the academic scenario in our institution.
+                            We believe that education is an effective medium of social transformation. We get
+                            encouragement, looking at bright and successful careers of our thousands of students, which
+                            subsequently benefit society. We feel proud that we are part of such an excellent institute,
+                            which is shaping our society.</p>
+                        <a class="ml-auto " href="{% url 'web:director' %}"><button
+                                class="mb-3 happening-card-button ml-auto">Read More <i
+                                    class="fal fa-long-arrow-right ml-5"></i></button></a>
+                        <hr style="padding: 0;margin: 0;height: 2px;">
+                        <h4 class="mt-2">Adil Atheef Swalahi </h4>
+                        <small style="font-size: 15px;font-style: italic;">Director, Board of Trustees</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="row ">
+                    <h3 class="mb-1 message-title">The Message of Managing Trustee</h3>
+                    <div class="yellow-line-2 ml-10"></div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-3 col-12">
+                        <div class="pic">
+                            <img src="{% static 'web/img/extra/Noor Muhammad.png' %}" />
+                        </div>
+                    </div>
+                    <div class="col-lg-9 col-12  p-3">
+                        <p style="text-align: justify;margin-top: 5px;">I am honored and privileged to be the Managing
+                            Trustee of Jamia Nadwiyya Edavanna of Islamic and Modern Scientific Studies which is
+                            uniquely positioned among all educational institutions in Kerala in having the
+                            responsibility for developing in all its students the crucial knowledge and skills to be
+                            successful professionals or Islamic preachers. This will go a considerable way in preparing
+                            them to assume their expected role of building their communities and societies.
+                        </p>
+                        <p class="word-clamp-2">Through its programs and the many courses available, JNE offers students
+                            the opportunities to expand their horizons and visions, reinforce their ethical and moral
+                            values, develop their communication skills and enhance their personal character and positive
+                            behavior to be competitive in the marketplace and to realize their role as leaders in their
+                            communities.</p>
+                        <a class="ml-auto " href="{% url 'web:manging_trusty' %}"><button
+                                class="mb-3 happening-card-button ml-auto">Read More <i
+                                    class="fal fa-long-arrow-right ml-5"></i></button></a>
+                        <hr style="padding: 0;margin: 0;height: 2px;">
+                        <h4 class="mt-2">Dr.Noor Muhammad Noorsha </h4>
+                        <small style="font-size: 15px;font-style: italic;">Managing Trustee, Board Of Trustees</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <div class="updates-area pb-60">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-7">
+                            <h4 class="mb-4">Achievements and Awards</h4>
+                        </div>
+                        <div class="col-5 text-right">
+                            <a class="ml-auto" href="{% url 'web:gallery_achievement' %}"><button
+                                    class="happening-card-button ml-auto">View All</button></a>
+                        </div>
+                    </div>
+                    <div class="campus-active">
+                        {% for i in achievements %}
+                        <div class="single-campus">
+                            <img src="{{i.image.url}}" alt="">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-7">
+                            <h4 class="mb-4">News Updates</h4>
+                        </div>
+                        <!-- <div class="col-5 text-right">
+                                <a class="ml-auto" href=""><button class="happening-card-button ml-auto">View All</button></a>
+                            </div> -->
+                    </div>
+
+                    <div class="updates-active">
+                        {% for i in updates%}
+                        <div class="single-update">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="update-head">
+                                        <div class="update-date">
+                                            <span>{{ i.date|date:"d" }}</span>
+                                            <span> {{ i.date|date:"F" }}</span>
+                                            <span>{{ i.date|date:"Y" }}</span>
+                                        </div>
+                                        <div class="update-titles">
+                                            <h5 class="card-title">{{i.name}}</h5>
+                                            <div class="update-subtitle">
+                                                <div>
+                                                    <i class="fa-light fa-location-dot"></i>{{i.place}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+<<<<<<< HEAD
+                                    <p class="card-text  p-0 m-0">{{i.description|safe|truncatechars:100}}</p>
+                                    <a href="{{i.get_absolute_url}}" class="card-link">read more</a>
+
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {% if announcements %}
+        <!-- announcements -->
+        <section id="announcement" class="announcement-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="section-title section-title2 center-align mb-50 text-center wow fadeInDown animated"
+                            data-animation="fadeInDown" data-delay=".4s"
+                            style="visibility: visible; animation-name: fadeInDown;">
+                            <h3>Announcements</h3>
+                        </div>
+                    </div>
+
+                    {% for announcement in announcements %}
+                    <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                        <div class="p-3 border rounded shadow-sm h-100 announcement-list-card">
+                            <h5 class="mb-2">
+                                <a href="{% if announcement.link  %} {{ announcement.link }} {% endif %}" target="_blank" class="text-decoration-none">
+                                    <i class="fa fa-caret-right me-2"></i> {{ announcement.title }}
+                                </a>
+                            </h5>
+                            <p class="text-muted mb-0">{{ announcement.date }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        <!-- announcement End -->
+        {% endif %}
+
+
+    <section id="blog" class="blog-area blog-area3 p-relative fix py-50 blog-custom">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12">
+                    <div class="section-title section-title2 center-align mb-50 text-center wow fadeInDown  animated"
+                        data-animation="fadeInDown" data-delay=".4s"
+                        style="visibility: visible; animation-name: fadeInDown;">
+                        <h3>
+                            Events & Activities
+                        </h3>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="events-active date-bg">
+                {% for i in activities %}
+                <div class="single-event">
+                    <div class="single-post2 mb-30 hover-zoomin wow fadeInUp  animated" data-animation="fadeInUp"
+                        data-delay=".4s" style="visibility: visible; animation-name: fadeInUp;">
+                        <div class="blog-thumb2">
+                            <a href=""><img
+                                    src="{% if i.cover_image %} {{i.cover_image.url}} {% else %} https://via.placeholder.com/600x400 {% endif %}"
+                                    alt="img"></a>
+                            <div class="date-home">
+                                {{ i.date|date:"j" }} {{ i.date|date:"S" }} {{ i.date|date:"F" }}
+                            </div>
+                        </div>
+                        <div class="blog-content2">
+
+                            <h4><a class="word-clamp-2" href="{{i.get_absolute_url}}">{{i.name}}</a></h4>
+                            <p class="word-clamp-2">{{i.description|safe|truncatechars:48}} </p>
+                            <div class="blog-btn"><a href="{{i.get_absolute_url}}">Read More <i
+                                        class="fal fa-long-arrow-right"></i></a></div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+</main>
+<script>
+   document.addEventListener('DOMContentLoaded', function () {
+  const swiper = new Swiper('.swiper-container', {
+    spaceBetween: 10, // Space between slides
+
+    freeMode: true,
+    breakpoints: {
+      // Settings for screens >= 768px
+      768: {
+        slidesPerView: 9.6, // Adjust for larger screens
+        enabled: false,    // Disable Swiper on larger screens if necessary
+      },
+      // Settings for screens < 768px
+      0: {
+        slidesPerView: 3, // Show 3 slides at a time on mobile
+        enabled: true,    // Enable Swiper on smaller screens
+      },
+    },
+  });
+});
+  </script>
+{% endblock %}

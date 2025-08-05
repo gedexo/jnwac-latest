@@ -1,0 +1,54 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        <div class="sidebar-item {% if is_about_jne %}sidebar-item-active{% endif %}">
+            <a href="{% url 'web:about' %}"><p class="sidebar-text">About JNE</p></a>
+        </div>  
+        
+        <div class="sidebar-item {% if is_foundation %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:foundation' %}"><p class="sidebar-text">FOUNDATION</p></a>
+        </div>
+        <div class="sidebar-item {% if is_vision_mission %}sidebar-item-active{% endif %}" >
+        <a href="{% url 'web:vision_mission' %}"><p class="sidebar-text">Vision & Mission</p></a>
+        </div>
+        <div class="sidebar-item {% if is_educational_goals %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:educational_goals' %}"><p class="sidebar-text">Educational Goals</p></a>
+        </div>
+        <div class="sidebar-item {% if is_education_policy %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:education_policy' %}"><p class="sidebar-text">Education Policy</p></a>
+        </div>
+        <div class="sidebar-item {% if is_management %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:management' %}"><p class="sidebar-text">Management</p></a>
+        </div>
+        <div class="sidebar-item {% if is_principal %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:principal' %}"><p class="sidebar-text">Principal</p></a>
+        </div>
+        <div class="sidebar-item {% if is_chairman %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:chairman' %}"><p class="sidebar-text">Chairman</p></a>
+        </div>
+        <div class="sidebar-item {% if is_secretary %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:secretary' %}"><p class="sidebar-text">Secretary</p></a>
+        </div>
+        <div class="sidebar-item {% if is_director %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:director' %}"><p class="sidebar-text">Director</p></a>
+        </div>
+        <div class="sidebar-item {% if is_manging_trusty %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:manging_trusty' %}"><p class="sidebar-text">Managing Trustee</p></a>
+        </div>
+        <div class="sidebar-item {% if is_code_of_conduct %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:code_of_conduct' %}"><p class="sidebar-text">Code Of Conduct</p></a>
+        </div>
+        <div class="sidebar-item {% if is_organogram %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:organogram' %}"><p class="sidebar-text">Organogram</p></a>
+        </div>
+        <div class="sidebar-item {% if is_rti %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:rti' %}"><p class="sidebar-text">RTI Declaration</p></a>
+        </div>
+        
+        <!-- <div class="sidebar-item {% if is_awards %}sidebar-item-active{% endif %}" >
+            <a href=""><p class="sidebar-text">Accreditation & Awards</p></a>
+        </div> -->
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

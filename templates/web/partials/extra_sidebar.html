@@ -1,0 +1,49 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+        <div class="sidebar-item" data-item="library">
+            <a href="http://library.jnwac.org/">
+                <p class="sidebar-text">Library</p>
+            </a>
+        </div>
+        <div class="sidebar-item {% if is_alumni %}sidebar-item-active{% endif %}" data-item="alumni">
+            <a href="{% url 'web:alumni' %}">
+                <p class="sidebar-text">Alumni</p>
+            </a>
+        </div>
+        <div class="sidebar-item {% if is_notification %}sidebar-item-active{% endif %}" data-item="notification">
+            <a href="{% url 'web:notification' %}">
+                <p class="sidebar-text">Notifications</p>
+            </a>
+        </div>
+        <div class="sidebar-item {% if is_news %}sidebar-item-active{% endif %}" data-item="notification">
+            <a href="{% url 'web:news' %}">
+                <p class="sidebar-text">News</p>
+            </a>
+        </div>
+        <!-- Other commented sections -->
+        <div class="sidebar-item {% if is_contact %}sidebar-item-active{% endif %}" data-item="contact">
+            <a href="{% url 'web:contact' %}">
+                <p class="sidebar-text">Contact</p>
+            </a>
+        </div>
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Get all sidebar items
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+
+        // Add click event listener to each sidebar item
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', function () {
+                // Remove active class from all items
+                sidebarItems.forEach(i => i.classList.remove('sidebar-item-active'));
+                // Add active class to the clicked item
+                item.classList.add('sidebar-item-active');
+            });
+        });
+    });
+</script>

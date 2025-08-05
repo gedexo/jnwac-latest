@@ -1,0 +1,40 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section id="pricing" class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/about_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2" >
+                    <p class="head1">{{instance.name}}</p>
+                    <div class="yellow-line-2"></div>
+                    <div class="row mt-5">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Designation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in instance.get_members %}
+                                <tr>
+                                    <th scope="row">{{forloop.counter}}</th>
+                                    <td>{{i.name}}</td>
+                                    <td>{{i.designation}}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section id="pricing" class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2" >
+                
+                    <p class="head1">Grievance Redressal Form</p>
+                    <div class="yellow-line-2"></div>
+                    <div class="row mt-5">
+                        <div class="col-12 col-md-8 mx-auto">
+                            <div class="cust-box p-4 shadow rounded bg-light">
+                                <form action="{% url 'web:grievance_redressal_form' %}" method="post" class="redressal-form ajax reload">
+                                    {% csrf_token %}
+                                    <div class="row g-3">
+                        
+                                        {% for field in grievance_form %}
+                                            <div class="col-12">
+                                                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                                {{ field }}
+                                                {% if field.help_text %}
+                                                    <div class="form-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                                {% for error in field.errors %}
+                                                    <div class="text-danger small">{{ error }}</div>
+                                                {% endfor %}
+                                            </div>
+                                        {% endfor %}
+                        
+                                        <div class="col-12 text-center mt-4">
+                                            <button type="submit" class="custom-download-btn px-4 py-2">
+                                                Submit Grievance <i class="fas fa-long-arrow-alt-right ms-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+{% endblock %}
+
+{% block script %}
+    {% include "web/partials/form_ajax.html" %}
+{% endblock %}

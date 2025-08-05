@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+    <main>
+        
+        {% include "web/partials/breadcrumb.html" %}
+        <!-- about-area -->
+        <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+            <div class="container">
+                <div class="row">
+                    {% include "web/partials/about_sidebar.html"%}
+                    <div class="col-12  services-box col-md-9 order-1 order-md-2"  >
+                        <p class="head1">VISION</p>
+                        <div class="yellow-line-2"></div>
+                        <p class="text1">
+                           {{mission.description}}
+                        </p>
+                        <p class="head1 mt-4">MISSION</p>
+                        <div class="yellow-line-2"></div>
+                        <p class="text1">{{vission.description}}</p>
+                        <p class="head1 mt-4">CORE VALUES</p>
+                        
+                        <div class="yellow-line-2"></div>
+                        {% for values in values %}
+                        <ul>
+                            <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>{{values.point}}</li>
+                           
+                        </ul>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}

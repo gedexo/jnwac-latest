@@ -1,0 +1,34 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+       <main>
+        {% include "web/partials/breadcrumb.html" %}
+           <!-- about-area -->
+            <section class="about-area2 about-p pt-60 pb-60 p-relative fix">
+                <div class="container">
+                    <div class="row">
+                        {% include "web/partials/about_sidebar.html"%}
+                        <div class="col-12  services-box col-md-9 order-1 order-md-2"  >
+                            <p class="head1">Education Policy</p>
+                            <div class="yellow-line-2"></div>
+                            <p>The educational policy of Jamia Nadwiyya, the most celebrated of all Islamic academic institutes in Kerala, is governed and oriented by the following basic guidelines and principles:</p>
+                            <ul>
+                               <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>The institute is open to all Indian students who wish to study a particular academic discipline.</li>
+                               <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>The institute is always attempting to create a kind of intellectual unity among the various sects of Muslims in particular, and among the Indians in general.
+                                </li>
+                               <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>In all its curriculum and scholarly activities, the institute is strictly concerned with everything that can strengthen the spiritual life of students and revive the national sense among them.</li>
+                               <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>The institute is keen to remain a guiding light for mankind and a stronghold for the Muslim community by safeguarding their spiritual language and reforming their cultural heritage.</li>
+                               <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>The institute aims to provide the Kerala Muslims with scholars and experts well equipped with Islamic culture and morals, and well prepared to build up their societies on faith and scientific basis.
+                                </li>
+                               <li class="d-flex"> <span><i class="fa-solid fa-hand-point-right me-3"></i></span>The institute intends to prepare a group of leading and high qualified academicians and scientists for the coming generations. To accomplish this goal the institute supports higher studies creating new areas of different specializations
+                                </li>
+                            </ul>
+                            <p>The institute is keen to have academic relations with other institutions and research foundations. For this purpose, it exchanges academic visits with other institutions and invites the best scholars to deliver lectures. Jamia Nadwiyya sends some of its eminent scholars outside to catch up with the most recent, up to date developments in the field of academic and various research activities.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- main-area-end -->
+        {% endblock %}

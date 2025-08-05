@@ -1,0 +1,29 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+       
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section id="pricing" class="about-area2 about-p pricing-area  pt-60 pb-60 fix p-relative">
+        <div class="container"> 
+            <div class="row">
+                {% include "web/partials/student_zone_sidebar.html"%}
+                <div class="col-12 col-md-9 order-1 order-md-2" >
+                    <p class="head4 ">{{instance.content |safe}}</p>
+                    <div class="row mt-5">
+                    {% for i in instance.get_report %}
+                    <div class="col-12 col-sm-6 col-md-3 col-lg-4 text-center">
+                        <div class="custom-download-btn p-3 mb-3">
+                            <a href="{{i.file.url}}">
+                                {{i.name}} <i class="fa-regular fa-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>  
+</main>
+
+{% endblock %}

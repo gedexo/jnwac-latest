@@ -1,0 +1,15 @@
+{% load static %}
+<div class="col-12  col-md-3 order-2 order-md-1 mt_md_15">
+    <div class="side-bar" id="sidebar">
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+
+        <div class="sidebar-item {% if is_faculty %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:faculty' %}"><p class="sidebar-text">Teaching Staffs</p></a>
+        </div>
+        <div class="sidebar-item {% if is_Non_Teaching_Staff %}sidebar-item-active{% endif %}" >
+            <a href="{% url 'web:Non-Teaching-Staff' %}"><p class="sidebar-text">Non-Teaching Staff</p></a>
+        </div>
+        
+        <div class="sidebar-adjust d-none d-md-block">&nbsp;</div>
+    </div>
+</div>

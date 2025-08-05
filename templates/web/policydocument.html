@@ -1,0 +1,40 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block content %}
+
+<main>
+    {% include "web/partials/breadcrumb.html" %}
+    <section class="about-area2 about-p pricing-area pt-60 pb-60 fix p-relative">
+        <div class="container">
+            <div class="row">
+                {% include "web/partials/academic_sidebar.html"%}
+                <div class="col-12   col-md-9 order-1 order-md-2">
+                    <section class="service-details-two service-details-four pt-5 p-relative fix" style="">
+                        <div class="container">
+                            
+                            <div class="service-box mb-30 wow fadeInUp animated" data-animation="fadeInUp"
+                                data-delay=".4s">
+                                {% for i in files %}
+                                <div class="row justify-content-center align-items-center">
+                                    <div class="col-lg-1  col-2 ">
+                                        <div class="td-numner">0{{forloop.counter}}</div>
+                                    </div>
+                                    <div class="col-lg-8  col-10">
+                                        <h3 style="font-size:20px;">{{i.name}}</h3>
+                                    </div>
+                                    <div class="col-lg-3 col-md-12 td text-center btn btn-success" style="height: 50px;"><a
+                                            href="{{i.file.url}}" download class="btn mybtn-primary"
+                                            style="width:150px; text-align:center;">Download <i
+                                                class="fa-solid fa-file-arrow-down ms-2"></i></a>
+                                    </div>
+                                    
+                                </div>
+                                {% endfor %}
+                            </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
